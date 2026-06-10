@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">10.20.20.104
+        </domain>
+        <domain includeSubdomains="true">192.168.88.10
+        </domain>
+    </domain-config>
+    <!-- SECURITY FIX: removed user-installed CA trust to prevent MITM -->
+    <base-config>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

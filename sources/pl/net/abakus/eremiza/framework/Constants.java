@@ -1,0 +1,72 @@
+package pl.net.abakus.eremiza.framework;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class Constants {
+    public static final int ADMIN_NOTIFICATION_ID = 6;
+    public static final String ALARM_CALL_INTENT = "alarm_call";
+    public static final int ALARM_DOWNLOAD_COUNT = 3;
+    public static final String ALARM_INTENT = "alarm";
+    public static final String ALARM_NOTIFICATION_CHANNEL = "alarm_raw";
+    public static final String ALARM_NOTIFICATION_CHANNEL_OLD = "alarm";
+    public static final int ALARM_NOTIFICATION_ID = 3;
+    public static final String ALARM_PHONE_NUMBERS = "334888998,334848112,334888994";
+    public static final String ALARM_STATUS_NOTIFICATION_CHANNEL = "alarm_status_raw";
+    public static final String ALARM_STATUS_NOTIFICATION_CHANNEL_OLD = "alarm_status";
+    public static final int ALARM_STATUS_NOTIFICATION_ID = 5;
+    public static final String CC_ALARM_NOTIFICATION_CHANNEL = "cc_alarm";
+    public static final int CC_ALARM_NOTIFICATION_ID = 4;
+    public static final String CHAT_MESSAGE_INTENT = "chat_message";
+    public static final String CHAT_MESSAGE_NOTIFICATION_CHANNEL = "chat_message_raw";
+    public static final String CHAT_MESSAGE_NOTIFICATION_CHANNEL_OLD = "chat_message";
+    public static final int CHAT_NOTIFICATION_ID = 7;
+    public static final String COMBAT_TEST_NOTIFICATION_CHANNEL = "combat_test_raw";
+    public static final String COMBAT_TEST_NOTIFICATION_CHANNEL_OLD = "combat_test";
+    public static final String CONTENT_TYPE_IMAGE = "image/jpeg";
+    public static final int GPS_ENABLE_FOR_GPX_REQUEST_CODE = 9000;
+    public static final int GPS_ENABLE_FOR_NAVIGATION_CODE = 9001;
+    public static final String GPX_INTENT = "gpx";
+    public static final int GPX_RECORDING_OFF = 0;
+    public static final int GPX_RECORDING_OFF_CONTINUE = 2;
+    public static final int GPX_RECORDING_ON = 1;
+    public static final String HYDRANTS_INTENT = "hydrants";
+    public static final String JSON_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSSZ";
+    public static final String LATITUDE_INTENT = "latitude";
+    public static final int LOCATION_REPORTING_ALARM = 3;
+    public static final int LOCATION_REPORTING_OFF = 0;
+    public static final int LOCATION_REPORTING_ON = 1;
+    public static final int LOCATION_REPORTING_STANDBY = 2;
+    public static final String LOG_SERVER_URL = "https://mapa.abakus.net.pl/rupload/term_err/up1.php";
+    public static final String LONGITUDE_INTENT = "longitude";
+    public static final long MAX_LOG_FILE_SIZE = 5242880;
+    public static final String MEDIA_INTENT = "media";
+    public static final int MESSAGE_DOWNLOAD_COUNT = 10;
+    public static final int MIN_GPS_INTERVAL = 1;
+    public static final int MIN_SIS_REFRESH_INTERVAL = 1;
+    public static final String NEW_USER_INTENT = "new_user";
+    public static final String NOTE_INTENT = "note";
+    public static final int NOTE_NOTIFICATION_ID = 8;
+    public static final int NOTIFICATION_DOWNLOAD_COUNT = 5;
+    public static final String NOTIFICATION_INTENT = "notification";
+    public static final String OTHER_NOTIFICATION_CHANNEL = "other";
+    // SECURITY FIX: removed hardcoded secret — must be loaded from secure config at runtime
+    public static String REG_PASS = null; // TODO: load from Android Keystore, BuildConfig, or server-provisioned config
+    public static final String SERVICE_NOTIFICATION_CHANNEL = "service";
+    public static final int SERVICE_NOTIFICATION_ID = 1;
+    public static final String SIS_ID_INTENT = "sis_id";
+    public static final String SIS_POSITION_LIST_INTENT = "sis_position_list";
+    public static final int SOCKET_TIMEOUT_MS = 30000;
+    public static final String SYNC_INTENT = "sync";
+    public static final int UPLOADING_NOTIFICATION_ID = 2;
+    public static final int USER_OPTION_ALARM = 3;
+    public static final String USER_OPTION_ARGS = "user_option_args";
+    public static final int USER_OPTION_CHAT_MESSAGE = 4;
+    public static final int USER_OPTION_MAP = 1;
+    public static final int USER_OPTION_NEW_USER = 5;
+    public static final int USER_OPTION_NOTE = 2;
+    public static final int USER_OPTION_NOTIFICATION = 6;
+    public static final int USER_SUB_OPTION_ALARM_CONFIRM = 2;
+    public static final int USER_SUB_OPTION_ALARM_DECLINE = 3;
+    public static final int USER_SUB_OPTION_ALARM_NAVIGATE = 4;
+    public static final String USER_SUB_OPTION_ARGS = "user_sub_option_args";
+    public static final int USER_SUB_OPTION_MAP_HYDRANTS = 1;
+}
