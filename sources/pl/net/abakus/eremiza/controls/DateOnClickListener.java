@@ -4,8 +4,10 @@ import android.app.DatePickerDialog;
 import android.view.View;
 import android.widget.DatePicker;
 import android.widget.EditText;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import pl.net.abakus.eremiza.framework.Utils;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class DateOnClickListener implements View.OnClickListener {
@@ -24,8 +26,8 @@ public class DateOnClickListener implements View.OnClickListener {
         final Calendar calendar = Calendar.getInstance();
         try {
             calendar.setTime(this.dateFormat.parse(this.dateEdit.getText().toString()));
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (ParseException e) {
+            Utils.log(e, "Błąd parsowania daty: ");
         }
         this.dialogContainer.setDialog(new DatePickerDialog(view.getContext(), new DatePickerDialog.OnDateSetListener() { // from class: pl.net.abakus.eremiza.controls.DateOnClickListener.1
             @Override // android.app.DatePickerDialog.OnDateSetListener

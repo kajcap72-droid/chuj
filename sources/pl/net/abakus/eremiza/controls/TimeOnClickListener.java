@@ -4,8 +4,10 @@ import android.app.TimePickerDialog;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TimePicker;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import pl.net.abakus.eremiza.framework.Utils;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class TimeOnClickListener implements View.OnClickListener {
@@ -24,8 +26,8 @@ public class TimeOnClickListener implements View.OnClickListener {
         final Calendar calendar = Calendar.getInstance();
         try {
             calendar.setTime(this.timeFormat.parse(this.timeEdit.getText().toString()));
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (ParseException e) {
+            Utils.log(e, "Błąd parsowania czasu: ");
         }
         this.dialogContainer.setDialog(new TimePickerDialog(view.getContext(), new TimePickerDialog.OnTimeSetListener() { // from class: pl.net.abakus.eremiza.controls.TimeOnClickListener.1
             @Override // android.app.TimePickerDialog.OnTimeSetListener

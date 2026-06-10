@@ -113,7 +113,7 @@ public class SoftKeyboard implements View.OnFocusChangeListener {
                     try {
                         wait();
                     } catch (InterruptedException e) {
-                        e.printStackTrace();
+                        Thread.currentThread().interrupt();
                     }
                 }
                 int layoutCoordinates = SoftKeyboard.this.getLayoutCoordinates();
@@ -131,7 +131,7 @@ public class SoftKeyboard implements View.OnFocusChangeListener {
                         try {
                             wait(500L);
                         } catch (InterruptedException e2) {
-                            e2.printStackTrace();
+                            Thread.currentThread().interrupt();
                         }
                     }
                     layoutCoordinates = SoftKeyboard.this.getLayoutCoordinates();

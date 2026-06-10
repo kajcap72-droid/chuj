@@ -72,7 +72,7 @@ public class HttpConnection {
             try {
                 httpURLConnection.disconnect();
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd zamykania połączenia HTTP: ");
             }
         }
     }
@@ -123,7 +123,7 @@ public class HttpConnection {
             try {
                 outputStream.close();
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd zamykania strumienia wyjściowego HTTP: ");
             }
         }
     }
@@ -149,7 +149,7 @@ public class HttpConnection {
                 outputStream.close();
                 fileInputStream.close();
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd zamykania strumieni HTTP send: ");
             }
         }
     }

@@ -117,12 +117,12 @@ public class Utils {
                     try {
                         bufferedInputStream2.close();
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        log(e, "Błąd zamykania strumienia wejściowego: ");
                     }
                     try {
                         bufferedOutputStream.close();
                     } catch (Exception e2) {
-                        e2.printStackTrace();
+                        log(e2, "Błąd zamykania strumienia wyjściowego: ");
                     }
                     return jCopyStream;
                 } catch (Throwable th) {
@@ -132,7 +132,7 @@ public class Utils {
                         try {
                             bufferedInputStream.close();
                         } catch (Exception e3) {
-                            e3.printStackTrace();
+                            log(e3, "Błąd zamykania strumienia wejściowego: ");
                         }
                     }
                     if (bufferedOutputStream != null) {
@@ -140,7 +140,7 @@ public class Utils {
                             bufferedOutputStream.close();
                             throw th;
                         } catch (Exception e4) {
-                            e4.printStackTrace();
+                            log(e4, "Błąd zamykania strumienia wyjściowego: ");
                             throw th;
                         }
                     }
@@ -246,8 +246,7 @@ public class Utils {
             mac.update((strEncodeToString + "." + strEncodeToString2).getBytes("UTF-8"));
             return strEncodeToString + "." + strEncodeToString2 + "." + Base64.encodeToString(mac.doFinal(), 11);
         } catch (Exception e) {
-            log("Błąd tworzenia nagłówka JWT: " + e);
-            e.printStackTrace();
+            log(e, "Błąd tworzenia nagłówka JWT: ");
             return null;
         }
     }
@@ -265,7 +264,8 @@ public class Utils {
         if (tArr == null) {
             try {
                 tArr2 = (T[]) ((Object[]) Array.newInstance(componentType, 1));
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                log(e, "Błąd tworzenia tablicy: ");
                 return null;
             }
         } else {
@@ -273,7 +273,8 @@ public class Utils {
                 Object[] objArr = (Object[]) Array.newInstance(componentType, tArr.length + 1);
                 System.arraycopy(tArr, 0, objArr, 1, tArr.length);
                 tArr2 = (T[]) objArr;
-            } catch (Exception unused2) {
+            } catch (Exception e) {
+                log(e, "Błąd rozszerzania tablicy: ");
                 return null;
             }
         }
@@ -289,7 +290,8 @@ public class Utils {
         }
         try {
             tArr3 = (T[]) ((Object[]) Arrays.class.getMethod("copyOf", Object[].class, Integer.TYPE).invoke(null, tArr, Integer.valueOf(length)));
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            log(e, "Błąd kopiowania tablicy przez refleksję, użyto fallback: ");
             tArr3 = (T[]) ((Object[]) Array.newInstance(tArr.getClass().getComponentType(), length));
             System.arraycopy(tArr, 0, tArr3, 0, tArr.length);
         }
@@ -389,7 +391,7 @@ public class Utils {
             calendar.add(13, calendar2.get(13));
             calendar.add(14, calendar2.get(14));
         } catch (Exception e) {
-            e.printStackTrace();
+            log(e, "Błąd parsowania czasu: ");
         }
         return calendar.getTime();
     }
@@ -511,12 +513,12 @@ public class Utils {
                 try {
                     bufferedOutputStream.close();
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log("Błąd zamykania pliku logu: " + e);
                 }
             } finally {
             }
         } catch (Exception e2) {
-            e2.printStackTrace();
+            log("Błąd zapisu do pliku logu: " + e2);
         }
     }
 
@@ -534,7 +536,7 @@ public class Utils {
             }
             return str2 + "eRemiza_exception_log." + str;
         } catch (Exception e) {
-            e.printStackTrace();
+            log(e, "Błąd tworzenia ścieżki pliku logu: ");
             return null;
         }
     }
@@ -829,7 +831,8 @@ public class Utils {
                 if (appOpsManager.checkOp("android:system_alert_window", Binder.getCallingUid(), context.getPackageName()) == 0) {
                     return true;
                 }
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                log(e, "Błąd sprawdzania uprawnień overlays: ");
             }
         }
         return false;

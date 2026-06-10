@@ -250,7 +250,7 @@ public class MainMenuFragment extends Fragment {
                 try {
                     staticImageFile.delete();
                 } catch (Exception e2) {
-                    e2.printStackTrace();
+                    Utils.log(e2, "Błąd usuwania pliku obrazu: ");
                 }
                 staticImageFile = null;
                 staticImageSavedFile = null;

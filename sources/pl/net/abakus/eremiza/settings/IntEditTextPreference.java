@@ -3,6 +3,7 @@ package pl.net.abakus.eremiza.settings;
 import android.content.Context;
 import android.preference.EditTextPreference;
 import android.util.AttributeSet;
+import pl.net.abakus.eremiza.framework.Utils;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class IntEditTextPreference extends EditTextPreference {
@@ -55,7 +56,7 @@ public class IntEditTextPreference extends EditTextPreference {
         try {
             iIntValue = Integer.valueOf(str).intValue();
         } catch (Exception e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd parsowania wartości IntEditTextPreference: ");
             iIntValue = 0;
         }
         int i = this.maxValue;
@@ -91,7 +92,7 @@ public class IntEditTextPreference extends EditTextPreference {
         try {
             iIntValue = Integer.valueOf(str).intValue();
         } catch (Exception e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd parsowania wartości IntEditTextPreference: ");
             iIntValue = 0;
         }
         int i = this.maxValue;

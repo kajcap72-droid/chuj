@@ -22,6 +22,7 @@ import pl.net.abakus.eremiza.framework.Connectivity;
 import pl.net.abakus.eremiza.framework.Constants;
 import pl.net.abakus.eremiza.framework.DatabaseAdapter;
 import pl.net.abakus.eremiza.framework.Operations;
+import pl.net.abakus.eremiza.framework.Utils;
 import pl.net.abakus.eremiza.model.User;
 import pl.net.abakus.eremiza.model.enums.BsisKind;
 import pl.net.abakus.eremiza.model.enums.Permission;
@@ -58,7 +59,7 @@ public class PassThroughActivity extends AppCompatActivity {
                         intent.setComponent(new ComponentName("com.android.settings", "com.android.settings.Settings$DataUsageSummaryActivity"));
                         PassThroughActivity.this.startActivity(intent);
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Utils.log(e, "Błąd otwierania ustawień danych, fallback do ustawień sieci: ");
                         PassThroughActivity.this.startActivity(new Intent("android.settings.WIRELESS_SETTINGS"));
                     }
                 }

@@ -58,7 +58,7 @@ public class MediaSenderThread implements Runnable {
             try {
                 thread.join(1000L);
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd w MediaSenderThread: ");
             }
             this.mediaSenderThread.interrupt();
             this.mediaSenderThread = null;
@@ -93,7 +93,7 @@ public class MediaSenderThread implements Runnable {
         try {
             new File(mediaEntry.getFilePath()).delete();
         } catch (Exception e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd w MediaSenderThread: ");
         }
     }
 
@@ -141,7 +141,7 @@ public class MediaSenderThread implements Runnable {
             scaledMediaFile.delete();
             return z;
         } catch (Exception e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd w MediaSenderThread: ");
             return z;
         }
     }
@@ -217,7 +217,7 @@ public class MediaSenderThread implements Runnable {
                         try {
                             bufferedOutputStream.close();
                         } catch (Exception e2) {
-                            e2.printStackTrace();
+                            Utils.log(e2, "Błąd w MediaSenderThread: ");
                         }
                     }
                 } catch (Throwable th) {

@@ -174,7 +174,7 @@ public class SettingsFragment extends PreferenceFragment implements SharedPrefer
                 }
                 continue;
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd ustawiania preferencji: ");
             }
         }
         try {

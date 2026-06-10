@@ -285,7 +285,7 @@ public class RegisterActivity extends AppCompatActivity implements HttpFileUploa
             try {
                 str3 = "Synchronization/GetBaseOuList?name=" + URLEncoder.encode(str, "UTF-8");
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd w RegisterActivity: ");
             }
             HttpConnection httpConnection = new HttpConnection();
             try {
@@ -301,7 +301,7 @@ public class RegisterActivity extends AppCompatActivity implements HttpFileUploa
                                 string = new JSONObject(httpConnection.getResponse()).getString("Message");
                             }
                         } catch (Exception e3) {
-                            e3.printStackTrace();
+                            Utils.log(e3, "Błąd w RegisterActivity: ");
                         }
                     }
                 }
@@ -450,7 +450,7 @@ public class RegisterActivity extends AppCompatActivity implements HttpFileUploa
                                 string2 = new JSONObject(httpConnection.getResponse()).getString("Message");
                             }
                         } catch (Exception e2) {
-                            e2.printStackTrace();
+                            Utils.log(e2, "Błąd w RegisterActivity: ");
                         }
                     }
                 }

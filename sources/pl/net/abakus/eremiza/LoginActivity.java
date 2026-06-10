@@ -502,7 +502,7 @@ public class LoginActivity extends AppCompatActivity implements HttpFileUploadRe
                             string2 = new JSONObject(httpConnection.getResponse()).getString("Message");
                         }
                     } catch (Exception e2) {
-                        e2.printStackTrace();
+                        Utils.log(e2, "Błąd parsowania odpowiedzi logowania: ");
                     }
                     Pair<ApiGetResponse, UserSecurityLevel> pair4 = new Pair<>(new ApiGetResponse(ApiSendStatus.NETWORK_ERROR, string2), null);
                     httpConnection.close();
@@ -566,7 +566,7 @@ public class LoginActivity extends AppCompatActivity implements HttpFileUploadRe
             try {
                 str = "User/ResetUserPassword?email=" + URLEncoder.encode(this.email, "UTF-8");
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd kodowania adresu email: ");
             }
             HttpConnection httpConnection = new HttpConnection();
             try {
@@ -588,7 +588,7 @@ public class LoginActivity extends AppCompatActivity implements HttpFileUploadRe
                                 string2 = new JSONObject(httpConnection.getResponse()).getString("Message");
                             }
                         } catch (Exception e3) {
-                            e3.printStackTrace();
+                            Utils.log(e3, "Błąd parsowania odpowiedzi resetu hasła: ");
                         }
                     }
                 }
@@ -677,7 +677,7 @@ public class LoginActivity extends AppCompatActivity implements HttpFileUploadRe
                                 string2 = new JSONObject(httpConnection.getResponse()).getString("Message");
                             }
                         } catch (Exception e2) {
-                            e2.printStackTrace();
+                            Utils.log(e2, "Błąd parsowania odpowiedzi logowania: ");
                         }
                     }
                 }

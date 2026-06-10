@@ -26,7 +26,7 @@ public class HttpFileUpload implements Runnable {
             this.response = httpFileUploadResponse;
             this.connectURL = new URL(str);
         } catch (Exception e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd inicjalizacji HttpFileUpload: ");
         }
     }
 
@@ -99,7 +99,7 @@ public class HttpFileUpload implements Runnable {
                             try {
                                 fileInputStream2.close();
                             } catch (Exception e) {
-                                e.printStackTrace();
+                                Utils.log(e, "Błąd zamykania strumienia pliku: ");
                             }
                             dataOutputStream.flush();
                             dataOutputStream = dataOutputStream;
@@ -113,7 +113,7 @@ public class HttpFileUpload implements Runnable {
                                 try {
                                     fileInputStream.close();
                                 } catch (Exception e3) {
-                                    e3.printStackTrace();
+                                    Utils.log(e3, "Błąd zamykania strumienia po URL error: ");
                                 }
                             }
                             if (dataOutputStream != 0) {
@@ -131,7 +131,7 @@ public class HttpFileUpload implements Runnable {
                                 try {
                                     fileInputStream.close();
                                 } catch (Exception e5) {
-                                    e5.printStackTrace();
+                                    Utils.log(e5, "Błąd zamykania strumienia po IO error: ");
                                 }
                             }
                             if (dataOutputStream != 0) {
@@ -146,7 +146,7 @@ public class HttpFileUpload implements Runnable {
                                 try {
                                     fileInputStream.close();
                                 } catch (Exception e6) {
-                                    e6.printStackTrace();
+                                    Utils.log(e6, "Błąd zamykania strumienia w finally: ");
                                 }
                             }
                             if (dataOutputStream == 0) {
@@ -157,7 +157,7 @@ public class HttpFileUpload implements Runnable {
                                 dataOutputStream.close();
                                 throw th;
                             } catch (Exception e7) {
-                                e7.printStackTrace();
+                                Utils.log(e7, "Błąd zamykania DataOutputStream: ");
                                 throw th;
                             }
                         }
@@ -186,7 +186,7 @@ public class HttpFileUpload implements Runnable {
             }
             dataOutputStream.close();
         } catch (Exception e12) {
-            e12.printStackTrace();
+            Utils.log(e12, "Błąd wysyłania pliku: ");
         }
     }
 }

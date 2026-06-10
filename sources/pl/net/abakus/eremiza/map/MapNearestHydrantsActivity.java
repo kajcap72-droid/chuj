@@ -55,7 +55,7 @@ public class MapNearestHydrantsActivity extends AppCompatActivity {
             try {
                 it.next().createIcon(this);
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd tworzenia ikony hydrantu: ");
             }
         }
         this.list.setAdapter((ListAdapter) new HydrantPositionsAdapter(this, this.hydrantList));

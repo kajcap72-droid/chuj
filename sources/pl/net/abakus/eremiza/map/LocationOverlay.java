@@ -103,7 +103,7 @@ public class LocationOverlay extends Layer implements LocationListener {
                 Utils.log(e);
             }
         } catch (NullPointerException e2) {
-            e2.printStackTrace();
+            Utils.log(e2, "Błąd rysowania LocationOverlay (null): ");
         }
         if (this.myLocationEnabled) {
             this.circle.draw(boundingBox, b, canvas, point);

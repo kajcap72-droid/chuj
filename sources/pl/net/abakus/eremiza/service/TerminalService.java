@@ -227,7 +227,7 @@ public class TerminalService extends Service {
                         try {
                             new File(mediaEntry.getFilePath()).delete();
                         } catch (Exception e) {
-                            e.printStackTrace();
+                            Utils.log(e, "Błąd usuwania pliku multimedialnego: ");
                         }
                         mediaEntry = (MediaEntry) TerminalService.this.mediaQueue.poll();
                     } catch (Exception e2) {
@@ -799,8 +799,11 @@ public class TerminalService extends Service {
         if (thread != null) {
             try {
                 thread.join(100L);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                Utils.log(e, "Przerwano oczekiwanie na zakończenie wątku wysyłania: ");
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd oczekiwania na zakończenie wątku wysyłania: ");
             }
             this.senderThread.interrupt();
             this.senderThread = null;
@@ -1099,7 +1102,8 @@ public class TerminalService extends Service {
             if (httpConnection.getResponse() != null) {
                 try {
                     jSONObject = new JSONObject(httpConnection.getResponse());
-                } catch (Exception unused) {
+                } catch (Exception e) {
+                    Utils.log(e, "Błąd parsowania odpowiedzi JSON: ");
                 }
             }
             return new ApiSendResponse(httpConnection.getResponseCode(), jSONObject);

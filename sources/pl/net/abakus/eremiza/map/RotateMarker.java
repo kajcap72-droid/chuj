@@ -38,10 +38,15 @@ public class RotateMarker extends Marker {
     @Override // org.mapsforge.map.layer.overlay.Marker, org.mapsforge.map.layer.Layer
     public synchronized void draw(BoundingBox boundingBox, byte b, Canvas canvas, Point point) {
         try {
+            if (getLatLong() == null || getBitmap() == null) {
+                return;
+            }
         } catch (NullPointerException e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd rysowania RotateMarker (null): ");
+            return;
         } catch (Exception e2) {
-            Utils.log(e2);
+            Utils.log(e2, "Błąd rysowania RotateMarker: ");
+            return;
         }
         if (getLatLong() != null && getBitmap() != null) {
             long mapSize = MercatorProjection.getMapSize(b, this.displayModel.getTileSize());

@@ -197,7 +197,7 @@ public class GeocoderAbakus {
             } catch (Exception e) {
                 address.clearLatitude();
                 address.clearLongitude();
-                e.printStackTrace();
+                Utils.log(e, "Błąd parsowania współrzędnych adresu: ");
             }
         }
         String str = "";
@@ -233,29 +233,30 @@ public class GeocoderAbakus {
         hydrantDescription.setPosition(getNodeText(element, "position"));
         try {
             hydrantDescription.setDirection(Integer.valueOf(getNodeText(element, "direction")));
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (NumberFormatException e) {
+            Utils.log(e, "Błąd parsowania kierunku hydrantu: ");
         }
         try {
             hydrantDescription.setDistance(Integer.valueOf(getNodeText(element, "distance")));
-        } catch (Exception e2) {
-            e2.printStackTrace();
+        } catch (NumberFormatException e2) {
+            Utils.log(e2, "Błąd parsowania odległości hydrantu: ");
         }
         try {
             hydrantDescription.setDiameter(Integer.valueOf(getNodeText(element, "diameter")));
-        } catch (Exception e3) {
-            e3.printStackTrace();
+        } catch (NumberFormatException e3) {
+            Utils.log(e3, "Błąd parsowania średnicy hydrantu: ");
         }
         try {
             hydrantDescription.setKind(HydrantKinds.fromString(getNodeText(element, "type")));
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Nieznany typ hydrantu, ustawiono OTHER: ");
             hydrantDescription.setKind(HydrantKinds.OTHER);
         }
         try {
             hydrantDescription.setLatitude(Double.valueOf(NumberFormat.getInstance(this.locale).parse(getNodeText(element, GPXBasePoint.XML.ATTR_LAT)).doubleValue()));
             hydrantDescription.setLongitude(Double.valueOf(NumberFormat.getInstance(this.locale).parse(getNodeText(element, GPXBasePoint.XML.ATTR_LON)).doubleValue()));
         } catch (Exception e4) {
-            e4.printStackTrace();
+            Utils.log(e4, "Błąd parsowania współrzędnych hydrantu: ");
         }
     }
 

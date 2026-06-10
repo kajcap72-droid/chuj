@@ -6,6 +6,7 @@ import android.util.AttributeSet;
 import java.lang.reflect.Field;
 import org.mapsforge.map.android.view.MapView;
 import org.mapsforge.map.controller.FrameBufferController;
+import pl.net.abakus.eremiza.framework.Utils;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class PatchedMapView extends MapView {
@@ -35,7 +36,7 @@ public class PatchedMapView extends MapView {
             getMapZoomControls().destroy();
             getModel().mapViewPosition.destroy();
         } catch (Exception e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd niszczenia PatchedMapView, fallback do super.destroy(): ");
             super.destroy();
         }
     }

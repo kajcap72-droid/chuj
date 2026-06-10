@@ -385,7 +385,8 @@ public class DatabaseAdapter {
         long jLongForQuery;
         try {
             jLongForQuery = DatabaseUtils.longForQuery(this.dbHelper.getReadableDatabase(), "SELECT MAX(modified) FROM adm", null);
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd pobierania daty modyfikacji ADM: ");
             return null;
         } finally {
             this.dbHelper.close();
@@ -447,7 +448,8 @@ public class DatabaseAdapter {
             } finally {
                 this.dbHelper.close();
             }
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd pobierania daty modyfikacji katalogu: ");
             return null;
         }
         return jLongForQuery > 0 ? new Date(jLongForQuery) : null;
@@ -791,7 +793,8 @@ public class DatabaseAdapter {
     public synchronized boolean isAlarmPersisted(Alarm alarm) {
         try {
             DatabaseUtils.longForQuery(this.dbHelper.getReadableDatabase(), "SELECT _id FROM alarms WHERE _id = " + alarm.getId(), null);
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd sprawdzania persystencji alarmu: ");
             return false;
         } finally {
             this.dbHelper.close();
@@ -806,7 +809,8 @@ public class DatabaseAdapter {
             } finally {
                 this.dbHelper.close();
             }
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd sprawdzania aktywnego alarmu: ");
             return false;
         }
         return true;
@@ -822,7 +826,8 @@ public class DatabaseAdapter {
             } finally {
                 this.dbHelper.close();
             }
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd pobierania statusu powiadomienia o alarmie: ");
             return AlarmNotificationStatus.DELIVERED;
         }
     }
@@ -835,7 +840,8 @@ public class DatabaseAdapter {
             try {
                 long jLongForQuery = DatabaseUtils.longForQuery(this.dbHelper.getReadableDatabase(), "SELECT time_cost FROM alarms WHERE _id = " + l, null);
                 return jLongForQuery > 0 ? Long.valueOf(jLongForQuery) : null;
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd pobierania kosztu czasu alarmu: ");
                 return null;
             }
         } finally {
@@ -982,7 +988,8 @@ public class DatabaseAdapter {
         }
         try {
             return Long.valueOf(DatabaseUtils.longForQuery(this.dbHelper.getReadableDatabase(), "SELECT _id FROM notes WHERE remiza_id = " + l, null));
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd pobierania ID notatki: ");
             return null;
         } finally {
             this.dbHelper.close();
@@ -1198,7 +1205,8 @@ public class DatabaseAdapter {
         }
         try {
             return Long.valueOf(DatabaseUtils.longForQuery(this.dbHelper.getReadableDatabase(), "SELECT _id FROM chat_messages WHERE remiza_id = " + l, null));
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd pobierania ID wiadomości czatu: ");
             return null;
         } finally {
             this.dbHelper.close();
@@ -1208,7 +1216,8 @@ public class DatabaseAdapter {
     public synchronized boolean isUnreadChatMessage(long j) {
         try {
             DatabaseUtils.longForQuery(this.dbHelper.getReadableDatabase(), "SELECT _id FROM chat_messages WHERE ou_id = " + j + " AND f_deleted = 0 AND f_read = 0", null);
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd sprawdzania nieprzeczytanych wiadomości: ");
             return false;
         } finally {
             this.dbHelper.close();
@@ -1226,7 +1235,8 @@ public class DatabaseAdapter {
             } finally {
                 this.dbHelper.close();
             }
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd sprawdzania czy wiadomość przeczytana: ");
             return false;
         }
     }

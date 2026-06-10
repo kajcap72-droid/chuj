@@ -192,7 +192,7 @@ public class Operations {
                     }
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                Utils.log(e, "Błąd sprawdzania dokładności lokalizacji: ");
             }
             Operations.this.onLocationReceived(new LocationEventObject(Operations.this, location, i));
         }
@@ -475,7 +475,8 @@ public class Operations {
                 if (context2 != null) {
                     context2.unbindService(this.serviceConnection);
                 }
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd odłączania usługi: ");
             }
             this.serviceInterface = null;
         }
@@ -493,7 +494,8 @@ public class Operations {
             if (context3 != null) {
                 context3.unbindService(this.automapaConnection);
             }
-        } catch (Exception unused2) {
+        } catch (Exception e) {
+            Utils.log(e, "Błąd odłączania AutoMapa: ");
         }
         this.automapaInterface = null;
         Thread thread = this.senderThread;
@@ -501,7 +503,7 @@ public class Operations {
             try {
                 thread.join(1000L);
             } catch (Exception e4) {
-                e4.printStackTrace();
+                Utils.log(e4, "Błąd oczekiwania na zakończenie wątku wysyłania: ");
             }
             this.senderThread.interrupt();
             this.senderThread = null;
@@ -1078,8 +1080,11 @@ public class Operations {
                             }
                             Thread.sleep(100L);
                         }
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        Utils.log(e, "Oczekiwanie na AutoMapa przerwane: ");
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Utils.log(e, "Błąd oczekiwania na AutoMapa: ");
                     }
                 }
                 if (Operations.this.automapaInterface != null) {
@@ -1347,8 +1352,11 @@ public class Operations {
                     synchronized (this.alarmWaitObject) {
                         this.alarmWaitObject.wait(15000L);
                     }
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    Utils.log(e, "Oczekiwanie na lokalizację przerwane: ");
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Utils.log(e, "Błąd oczekiwania na lokalizację: ");
                 }
                 zIsLocationAccurate = isLocationAccurate();
                 if (locationReportingState != 3) {
@@ -1394,28 +1402,33 @@ public class Operations {
         if (apiSendStatus == ApiSendStatus.OK) {
             try {
                 alarm.setId(Long.valueOf(apiSendResponseSendDataToApiSync.getResponseJson().getLong("id")));
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania ID alarmu: ");
                 alarm.setId(null);
             }
             try {
                 alarm.setDelivered(apiSendResponseSendDataToApiSync.getResponseJson().getInt(DatabaseAdapter.COL_ALARM_DELIVERED));
-            } catch (Exception unused2) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania stanu dostarczenia alarmu: ");
                 alarm.setDelivered(0);
             }
             try {
                 alarm.setRecVerNo(apiSendResponseSendDataToApiSync.getResponseJson().getLong("recVerNo"));
-            } catch (Exception unused3) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania wersji rekordu alarmu: ");
                 alarm.setRecVerNo(alarm.getRecVerNo() + 1);
             }
             Calendar calendar = Calendar.getInstance();
             try {
                 alarm.setModified(this.jsonDateFormat.parse(apiSendResponseSendDataToApiSync.getResponseJson().getString(DatabaseAdapter.COL_MODIFIED)));
-            } catch (Exception unused4) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania daty modyfikacji alarmu: ");
                 alarm.setModified(calendar.getTime());
             }
             try {
                 alarm.setExpiration(this.jsonDateFormat.parse(apiSendResponseSendDataToApiSync.getResponseJson().getString(DatabaseAdapter.COL_ALARM_EXPIRATION)));
-            } catch (Exception unused5) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania daty wygaśnięcia alarmu: ");
                 calendar.add(12, 5);
                 alarm.setExpiration(calendar.getTime());
             }
@@ -1535,17 +1548,20 @@ public class Operations {
         if (sendStatus == ApiSendStatus.OK) {
             try {
                 note.setRemizaId(Long.valueOf(apiSendResponseSendDataToApiSync.getResponseJson().getLong("id")));
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania ID notatki: ");
                 note.setRemizaId(null);
             }
             try {
                 note.setRecVerNo(apiSendResponseSendDataToApiSync.getResponseJson().getLong("recVerNo"));
-            } catch (Exception unused2) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania wersji rekordu notatki: ");
                 note.setRecVerNo(note.getRecVerNo() + 1);
             }
             try {
                 note.setModified(this.jsonDateFormat.parse(apiSendResponseSendDataToApiSync.getResponseJson().getString(DatabaseAdapter.COL_MODIFIED)));
-            } catch (Exception unused3) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania daty modyfikacji notatki: ");
                 note.setModified(Calendar.getInstance().getTime());
             }
             note.setStatus(NoteStatus.SENT);
@@ -1590,17 +1606,20 @@ public class Operations {
         if (sendStatus == ApiSendStatus.OK) {
             try {
                 chatMessage.setRemizaId(Long.valueOf(apiSendResponseSendDataToApiSync.getResponseJson().getLong("id")));
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania ID wiadomości: ");
                 chatMessage.setRemizaId(null);
             }
             try {
                 chatMessage.setRecVerNo(apiSendResponseSendDataToApiSync.getResponseJson().getLong("recVerNo"));
-            } catch (Exception unused2) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania wersji rekordu wiadomości: ");
                 chatMessage.setRecVerNo(chatMessage.getRecVerNo() + 1);
             }
             try {
                 chatMessage.setModified(this.jsonDateFormat.parse(apiSendResponseSendDataToApiSync.getResponseJson().getString(DatabaseAdapter.COL_MODIFIED)));
-            } catch (Exception unused3) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd parsowania daty modyfikacji wiadomości: ");
                 chatMessage.setModified(Calendar.getInstance().getTime());
             }
             chatMessage.setStatus(NoteStatus.SENT);
@@ -1709,7 +1728,8 @@ public class Operations {
             if (httpConnection.getResponse() != null) {
                 try {
                     jSONObject = new JSONObject(httpConnection.getResponse());
-                } catch (Exception unused) {
+                } catch (Exception e) {
+                    Utils.log(e, "Błąd parsowania odpowiedzi JSON: ");
                     jSONObject = null;
                 }
             } else {
@@ -1757,7 +1777,8 @@ public class Operations {
         if (Collection.class.isAssignableFrom(rawType) || Map.class.isAssignableFrom(rawType)) {
             try {
                 tNewInstance = rawType.newInstance();
-            } catch (Exception unused) {
+            } catch (Exception e) {
+                Utils.log(e, "Błąd tworzenia instancji typu: " + rawType.getName() + ": ");
             }
         }
         if (!Connectivity.isConnected(this.mainContext) || Utils.isStringNullOrEmpty(str3) || Utils.isStringNullOrEmpty(str4)) {
@@ -1987,7 +2008,8 @@ public class Operations {
                         if (Connectivity.isConnected(Operations.this.mainContext)) {
                             Thread.sleep(3000L);
                         }
-                    } catch (InterruptedException unused) {
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
                     } catch (Exception e) {
                         Utils.log(e);
                     }

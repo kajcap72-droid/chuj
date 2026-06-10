@@ -4,6 +4,7 @@ import java.util.Set;
 import org.mapsforge.map.layer.cache.TileCache;
 import org.mapsforge.map.layer.cache.TwoLevelTileCache;
 import org.mapsforge.map.layer.queue.Job;
+import pl.net.abakus.eremiza.framework.Utils;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class SynchronizedTwoLevelTileCache extends TwoLevelTileCache {
@@ -16,7 +17,7 @@ public class SynchronizedTwoLevelTileCache extends TwoLevelTileCache {
         try {
             super.setWorkingSet(set);
         } catch (Exception e) {
-            e.printStackTrace();
+            Utils.log(e, "Błąd ustawiania working set cache: ");
         }
     }
 }
